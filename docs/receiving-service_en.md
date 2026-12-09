@@ -2,7 +2,7 @@
 
 The receiving service is the server on the local network that receives data uploaded from the board over HTTPS. The board checks the receiving service's server certificate against the root certificate (CA), and uses the token to identify itself to the receiving service. This document explains how to connect a board to it: copy the Device ID from the board's web page, get a token and a root certificate in return, enter them, and test the connection.
 
-- The receiving service is part of the initial admin setup and is configured once per board. After that, everyday uploads are done on the **Data** page.
+- The receiving service is part of the initial admin setup and is configured once per board. After that, everyday uploads are done on the **Data** page; if enabled on the receiving service, the board can also download updates under **System update** and refresh data-platform collection orders under **Collection Task**.
 - Open the board's web page over Ethernet or the board's Wi-Fi hotspot (`http://192.168.88.5:8010` or `http://192.168.50.1:8010`). The settings are on the *Receiving service* card under **More Settings** → **Data upload**.
 - The address, fingerprint and Device ID in this document are examples; use the actual values you were given.
 
@@ -13,7 +13,7 @@ The receiving service is the server on the local network that receives data uplo
 1. **Version**: **Data upload** must contain a *Receiving service* card. The card exists from v1.0.4; if it is missing, update first.
 2. **Network**: the board itself must be able to reach the receiving service's address.
    - The board's hotspot only lets computers and phones connect to open the web page; the board cannot reach other networks through it.
-   - The board can go online through its Ethernet port, or through a USB Wi-Fi adapter joined to a Wi-Fi network. Set this up with **Network settings** on the **Device Diagnostics** page.
+   - The board can go online through its Ethernet port, or through a supported USB Wi-Fi adapter (UGREEN AX300 or CM448) joined to a Wi-Fi network. Set this up with **Network settings** on the **Device Diagnostics** page (see Quick Start section 2). Boards using a USB Wi-Fi adapter need one full-device restart after updating from an earlier version to v1.0.4.
 3. **Clock**: the board clock must fall within the receiving service certificate's validity period. Otherwise the test reports *The receiving service's certificate is not yet valid or has expired. Check the board clock*.
    - The board sets its clock only once, at boot and only when it is online; it does not change the clock while running.
    - If the board clock is wrong, connect the board to the network and then power it on again.
@@ -69,13 +69,14 @@ Once configured, the card shows *Connected* at the top right:
 - The third line is the time and result of the last test. Click **Test** at any time to test again, including when the card shows *Not tested*.
 - If the board clock is far off, the test result ends with *the board clock differs from the receiving service by N s. Check the board clock*. The board is already connected; this only warns that the clock is off. See item 3 in section 1.
 - **Do not upload a test recording to try it out**: uploaded data is treated as real data. A passing connection test already shows the setup works.
+- If you plan to use data-platform collection orders on the task page, ask the receiving-service admin to name this board on the receiving service as well.
 
 ## 3. Later changes
 
 **Pause uploads before changing or removing the settings.**
 
 - While uploads are queued or running, the board refuses changes with *Uploads are queued or running. Pause them before changing the receiving-service settings*; when removing, the message is *Uploads are queued or running. Pause them before removing the receiving service*.
-- On the **Data** page, click *Receiving service N · pause all*, and make the change once the transfers have stopped.
+- On the **Data** page, click *Receiving service N · pause all* (or click **Pause all** in the **Upload queue** panel), and make the change once the transfers have stopped.
 
 | Situation | What to do on the board |
 |---|---|
